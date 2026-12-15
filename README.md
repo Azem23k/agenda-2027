@@ -1,6 +1,8 @@
 # Agenda 2027
 
-Calendario compartido entre dos personas: un color y notas para cada día.
+App de agenda compartida entre dos personas, de diciembre de 2026 a diciembre de 2027: vistas de semana, mes y año, un color por día y todos los recordatorios o anotaciones que quieran, con hora y persona opcionales.
+Se instala desde el navegador (botón de cuenta, arriba a la derecha) y abre sin internet.
+Para probarla sin tocar los datos reales, agrega `?prueba` a la dirección.
 GitHub aloja la página; Firebase (plan gratuito) guarda los datos y los sincroniza.
 
 ## 1. Preparar Firebase
@@ -34,7 +36,7 @@ Escribe los correos solo en Firebase, no en este archivo: el repositorio es púb
 ## 2. Publicar en GitHub
 
 1. En https://github.com/new crea un repositorio **público** llamado `agenda-2027`.
-2. Elige **uploading an existing file**, arrastra `index.html`, `config.js` y `README.md`, y confirma con **Commit changes**.
+2. Elige **uploading an existing file**, arrastra todos los archivos de esta carpeta y confirma con **Commit changes**.
 3. Ve a **Settings → Pages**, elige **Deploy from a branch**, rama `main`, carpeta `/ (root)`, y guarda.
 4. En unos minutos la agenda estará en `https://TU_USUARIO.github.io/agenda-2027/`.
 

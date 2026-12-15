@@ -2,328 +2,88 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Agenda 2027</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='5' width='26' height='24' rx='5' fill='%23214e45'/%3E%3Crect x='8' y='14' width='7' height='7' rx='2' fill='%23ffd166'/%3E%3Crect x='17' y='14' width='7' height='7' rx='2' fill='%23ff9b85'/%3E%3C/svg%3E">
-<style>
-:root{
-  color-scheme:light;
-  --fondo:#f3f6f4; --hoja:#fff; --tinta:#17302b; --suave:#5a6f69; --linea:#d8e1dd; --acento:#214e45;
-  --rojo:#ff9b94; --naranja:#ffbe7d; --amarillo:#ffe27a; --verde:#a5dc9b;
-  --turquesa:#8adbd3; --azul:#9cc7f7; --morado:#cdb5f5; --rosa:#f8b3d6;
-}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.45 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
-:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:20px clamp(16px,4vw,48px)}
-h1{margin:0;font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1}
-.vistas{display:flex;background:#e2eae6;border-radius:10px;padding:3px}
-.vistas button{padding:7px 18px;border-radius:8px;min-height:38px}
-.vistas [aria-pressed=true]{background:var(--hoja);font-weight:600}
-.cuenta{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--suave)}
-.enlace{text-decoration:underline;text-underline-offset:3px;padding:8px 0}
-main{padding:0 clamp(16px,4vw,48px) 48px}
-.aviso{margin:0 0 20px;padding:12px 16px;border-radius:10px;background:#fff2cc}
-.anio{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:20px}
-.mini{background:var(--hoja);border-radius:14px;padding:14px}
-.mini h2{margin:0 0 6px;font-size:17px}
-.mini h2 button{padding:4px 6px;font-weight:600;border-radius:6px;text-transform:capitalize}
-.mini h2 button:hover{background:var(--fondo)}
-.semana,.dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
-.semana{font-size:12px;color:var(--suave);text-align:center;margin-bottom:3px}
-.dia{position:relative;border-radius:8px;font-variant-numeric:tabular-nums}
-.mini .dia{aspect-ratio:1;padding:0;font-size:14px}
-.dia:hover{box-shadow:inset 0 0 0 2px var(--acento)}
-.dia.hoy .num{font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
-.mini .dia.nota::after{content:"";position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--tinta)}
-.mini .dia .texto{display:none}
-.barra{display:flex;align-items:center;gap:8px;margin-bottom:14px}
-.barra h2{margin:0;font-size:24px;min-width:8.5em;text-transform:capitalize}
-.flecha{width:44px;height:44px;border-radius:10px;background:var(--hoja);font-size:20px}
-.flecha:disabled{opacity:.35;cursor:default}
-.mes .dias{gap:6px}.mes .semana{gap:6px;font-size:13px}
-.mes .dia{background:var(--hoja);min-height:112px;padding:8px 10px;text-align:left;display:flex;flex-direction:column;overflow:hidden}
-.mes .num{font-weight:600}
-.mes .texto{font-size:13px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.lista{display:none;margin:20px 0 0;padding:0;list-style:none}
-.lista button{display:flex;gap:12px;width:100%;text-align:left;padding:12px;background:var(--hoja);border-radius:10px;margin-bottom:8px}
-.lista b{flex:none;width:34px;height:34px;line-height:34px;text-align:center;border-radius:8px}
-.lista span{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;padding-top:5px}
-.entrada{max-width:420px;margin:12vh auto;text-align:center}
-.entrada h2{font-size:26px;margin:0 0 8px;line-height:1.2}
-.entrada p{color:var(--suave);margin:0 0 22px}
-.principal{background:var(--acento);color:#fff;padding:11px 22px;border-radius:10px;font-weight:600;min-height:44px}
-dialog{width:min(512px,calc(100vw - 24px));border:0;border-radius:18px;padding:22px;color:inherit;background:var(--hoja);box-shadow:0 20px 60px #17302b40}
-dialog::backdrop{background:#17302b66}
-dialog h2{margin:0 0 16px;font-size:21px}
-dialog h2::first-letter{text-transform:uppercase}
-.colores{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.colores button{width:44px;height:44px;border-radius:12px;font-size:20px;line-height:1}
-.colores .ninguno{border:2px dashed #a9bab4}
-.colores [aria-pressed=true]{box-shadow:0 0 0 2px var(--hoja),0 0 0 5px var(--tinta)}
-label{display:block;font-weight:600;margin-bottom:6px}
-textarea{width:100%;min-height:150px;resize:vertical;font:inherit;color:inherit;padding:12px;border:1px solid #a9bab4;border-radius:10px;background:#fff}
-.pie{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
-.pie p{margin:0;font-size:14px;color:var(--suave)}
-.choque{background:#fff2cc;border-radius:10px;padding:12px;margin-top:12px;font-size:14px}
-.choque blockquote{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:120px;overflow:auto}
-.choque button{margin-right:16px}
-@media(max-width:640px){
-  .cuenta{margin-left:0;width:100%}
-  .mes .dias,.mes .semana{gap:4px}
-  .mes .dia{min-height:0;aspect-ratio:1;padding:0;align-items:center;justify-content:center}
-  .mes .dia .texto{display:none}
-  .mes .dia.nota::after{content:"";position:absolute;bottom:5px;width:5px;height:5px;border-radius:50%;background:var(--tinta)}
-  .barra h2{flex:1;min-width:0;text-align:center;order:1}.barra .sig{order:2}
-  .lista{display:block}
-}
-</style>
+<meta name="theme-color" content="#e9e9ea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Agenda">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Doto:wght@800&family=Inter+Tight:ital,wght@0,400..800;1,800&display=swap">
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<header>
-  <h1>2027</h1>
-  <div class="vistas" id="vistas" role="group" aria-label="Vista" hidden>
-    <button id="vAnio" aria-pressed="true">Año</button><button id="vMes" aria-pressed="false">Mes</button>
-  </div>
-  <div class="cuenta"><span id="estado" role="status"></span><span id="quien"></span><button id="salir" class="enlace" hidden>Cerrar sesión</button></div>
-</header>
-<main>
-  <p class="aviso" id="aviso" role="alert" hidden></p>
-  <section class="entrada" id="entrada" hidden>
-    <h2>Agenda compartida 2027</h2>
-    <p>Entra con la cuenta de Google que tiene acceso a esta agenda.</p>
-    <button class="principal" id="entrar">Entrar con Google</button>
-  </section>
-  <div id="calendario" hidden></div>
-</main>
+<svg hidden>
+  <symbol id="i-semana" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="4" rx="1.5"/><rect x="3.5" y="10" width="17" height="4" rx="1.5"/><rect x="3.5" y="15.5" width="17" height="4" rx="1.5"/></symbol>
+  <symbol id="i-mes" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="4"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-anio" viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></symbol>
+  <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-ant" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+  <symbol id="i-sig" viewBox="0 0 24 24"><path d="m9.500 6 6 6-6 6"/></symbol>
+  <symbol id="i-yo" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="3.500"/><path d="M5 19.500c1-3.500 3.700-5 7-5s6 1.500 7 5"/></symbol>
+  <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/></symbol>
+  <symbol id="i-borrar" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.500h4V7M7 7l.8 12.500h8.400L17 7M10.500 10.500v5.500M13.500 10.500v5.500"/></symbol>
+</svg>
+
+<section id="entrada" hidden>
+  <div class="esfera t-naranja grande" aria-hidden="true"></div>
+  <h1>Agenda 2027</h1>
+  <p>Entra con la cuenta de Google que tiene acceso a esta agenda.</p>
+  <button class="principal" id="entrar">Entrar con Google</button>
+</section>
+<p class="aviso" id="aviso" role="alert" hidden></p>
+<button class="suave" id="salirAviso" hidden>Cerrar sesión</button>
+
+<div id="app" hidden>
+  <nav id="nav" aria-label="Apartados">
+    <p class="marca">Agenda <span class="puntos">2027</span></p>
+    <div class="tabs">
+      <button data-vista="semana"><svg><use href="#i-semana"/></svg>Semana</button>
+      <button data-vista="mes"><svg><use href="#i-mes"/></svg>Mes</button>
+      <button data-vista="anio"><svg><use href="#i-anio"/></svg>Año</button>
+    </div>
+    <button id="proximo" hidden></button>
+  </nav>
+  <main id="main">
+    <header>
+      <h1 id="periodo" aria-live="polite"></h1>
+      <div class="mover" id="mover">
+        <button class="redondo" id="ant"><svg><use href="#i-ant"/></svg></button>
+        <button class="redondo" id="sig"><svg><use href="#i-sig"/></svg></button>
+      </div>
+      <button class="suave" id="irHoy" hidden>Hoy</button>
+      <span id="estado" role="status"></span>
+      <button class="redondo" id="abrirCuenta" aria-label="Cuenta e instalación"><svg><use href="#i-yo"/></svg></button>
+    </header>
+    <div id="vista"></div>
+  </main>
+  <button id="agregar"><svg><use href="#i-mas"/></svg><span>Agregar</span></button>
+</div>
+
 <dialog id="editor" aria-labelledby="titulo">
-  <h2 id="titulo"></h2>
-  <div class="colores" id="colores" role="group" aria-label="Color del día"></div>
-  <label for="nota">Notas</label>
-  <textarea id="nota" maxlength="5000"></textarea>
-  <div class="choque" id="choque" role="alert" hidden>
-    La otra persona acaba de cambiar esta nota:
-    <blockquote id="suya"></blockquote>
-    <button class="enlace" id="usarSuya">Usar la suya</button><button class="enlace" id="juntar">Juntar las dos</button>
+  <div class="cabeza">
+    <div><h2 id="titulo" tabindex="-1" autofocus></h2><label class="fecha">Cambiar día <input type="date" id="fecha" min="2026-12-01" max="2027-12-31"></label></div>
+    <button class="redondo" id="cerrar" aria-label="Cerrar"><svg><use href="#i-cerrar"/></svg></button>
   </div>
-  <div class="pie"><p id="guardado" role="status"></p><button class="principal" id="listo">Listo</button></div>
+  <div class="colores" id="colores" role="group" aria-label="Color del día"></div>
+  <h3>Recordatorios y anotaciones</h3>
+  <ul id="filas"></ul>
+  <button class="suave ancho" id="otra"><svg><use href="#i-mas"/></svg>Agregar otro</button>
+  <div class="pie"><p id="guardado" role="status"></p><button class="suave" id="deshacer" hidden>Deshacer</button><button class="principal" id="listo">Listo</button></div>
 </dialog>
+
+<dialog id="cuenta" aria-labelledby="tCuenta">
+  <div class="cabeza"><h2 id="tCuenta" tabindex="-1" autofocus>Tu agenda</h2><button class="redondo" id="cerrarCuenta" aria-label="Cerrar"><svg><use href="#i-cerrar"/></svg></button></div>
+  <p id="quien"></p>
+  <div id="instalacion"><h3>Instalar en este dispositivo</h3><p id="comoInstalar"></p><button class="principal" id="instalar" hidden>Instalar app</button></div>
+  <button class="suave ancho" id="salir" hidden>Cerrar sesión</button>
+</dialog>
+
 <script src="config.js"></script>
-<script>
-"use strict";
-const ANIO = 2027;
-const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
-const SEMANA = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
-const COLORES = ["rojo","naranja","amarillo","verde","turquesa","azul","morado","rosa"];
-const $ = id => document.getElementById(id);
-const crear = (tag, clase, texto) => { const e = document.createElement(tag); if (clase) e.className = clase; if (texto != null) e.textContent = texto; return e; };
-const clave = (m, d) => `${ANIO}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-const diasDe = m => new Date(ANIO, m + 1, 0).getDate();
-const ahora = new Date();
-const hoy = ahora.getFullYear() === ANIO ? clave(ahora.getMonth(), ahora.getDate()) : "";
-
-let datos = {};            // "2027-01-15" -> {color, nota}
-let vista = "anio";
-let mes = hoy ? ahora.getMonth() : 0;
-let almacen = null;        // {guardar(clave, cambios) -> Promise}
-const de = k => ({ color: "", nota: "", ...datos[k] });
-
-/* ---------- Calendario ---------- */
-function encabezado() {
-  const s = crear("div", "semana"); s.setAttribute("aria-hidden", "true");
-  SEMANA.forEach(n => s.append(crear("span", "", n.slice(0, 2)[0].toUpperCase() + n[1])));
-  return s;
-}
-function rejilla(m) {
-  const g = crear("div", "dias");
-  for (let d = 1; d <= diasDe(m); d++) {
-    const b = crear("button", "dia");
-    b.dataset.dia = clave(m, d);
-    b.append(crear("span", "num", d), crear("span", "texto"));
-    if (d === 1) b.style.gridColumnStart = new Date(ANIO, m, 1).getDay() + 1;
-    g.append(b);
-  }
-  return g;
-}
-function nombreDia(k) {
-  const [, m, d] = k.split("-").map(Number);
-  return `${SEMANA[new Date(ANIO, m - 1, d).getDay()]} ${d} de ${MESES[m - 1]}`;
-}
-function dibujar() {
-  const c = $("calendario"); c.replaceChildren();
-  $("vAnio").setAttribute("aria-pressed", vista === "anio");
-  $("vMes").setAttribute("aria-pressed", vista === "mes");
-  if (vista === "anio") {
-    c.className = "anio";
-    MESES.forEach((n, m) => {
-      const s = crear("section", "mini"), h = crear("h2"), b = crear("button", "", n);
-      b.onclick = () => { mes = m; vista = "mes"; dibujar(); scrollTo(0, 0); };
-      h.append(b); s.append(h, encabezado(), rejilla(m)); c.append(s);
-    });
-  } else {
-    c.className = "mes";
-    const barra = crear("div", "barra"), h = crear("h2", "", MESES[mes]);
-    h.setAttribute("aria-live", "polite");
-    const flecha = (t, nombre, paso, clase) => {
-      const b = crear("button", "flecha " + clase, t); b.setAttribute("aria-label", nombre);
-      b.disabled = mes + paso < 0 || mes + paso > 11;
-      b.onclick = () => { mes += paso; dibujar(); const n = document.querySelector("." + clase); if (!n.disabled) n.focus(); };
-      return b;
-    };
-    barra.append(flecha("‹", "Mes anterior", -1, "ant"), flecha("›", "Mes siguiente", 1, "sig"), h);
-    c.append(barra, encabezado(), rejilla(mes), crear("ul", "lista"));
-  }
-  pintar();
-}
-function pintar() {
-  document.querySelectorAll(".dia").forEach(b => {
-    const k = b.dataset.dia, v = de(k);
-    b.style.background = COLORES.includes(v.color) ? `var(--${v.color})` : "";
-    b.classList.toggle("nota", !!v.nota.trim());
-    b.classList.toggle("hoy", k === hoy);
-    b.querySelector(".texto").textContent = v.nota;
-    b.setAttribute("aria-label", nombreDia(k) + (k === hoy ? ", hoy" : "") + (v.color ? `, ${v.color}` : "") + (v.nota.trim() ? `, nota: ${v.nota.slice(0, 100)}` : ""));
-  });
-  const l = document.querySelector(".lista");
-  if (l) {
-    l.replaceChildren();
-    for (let d = 1; d <= diasDe(mes); d++) {
-      const k = clave(mes, d), v = de(k);
-      if (!v.nota.trim()) continue;
-      const li = crear("li"), b = crear("button"), n = crear("b", "", d);
-      n.style.background = COLORES.includes(v.color) ? `var(--${v.color})` : "var(--fondo)";
-      b.append(n, crear("span", "", v.nota)); b.onclick = () => abrir(k); li.append(b); l.append(li);
-    }
-  }
-}
-$("calendario").addEventListener("click", e => { const b = e.target.closest(".dia"); if (b) abrir(b.dataset.dia); });
-$("vAnio").onclick = () => { vista = "anio"; dibujar(); };
-$("vMes").onclick = () => { vista = "mes"; dibujar(); };
-
-/* ---------- Editor: se guarda solo ---------- */
-let abierto = null, base = "", espera = 0, pendientes = 0;
-["", ...COLORES].forEach(c => {
-  const b = crear("button", c ? "" : "ninguno"); b.dataset.color = c;
-  b.setAttribute("aria-label", c || "sin color"); b.title = c || "sin color";
-  if (c) b.style.background = `var(--${c})`;
-  b.onclick = () => { enviar(abierto, { color: c }); marcarColor(); };
-  $("colores").append(b);
-});
-function marcarColor() {
-  const c = de(abierto).color;
-  document.querySelectorAll("#colores button").forEach(b => b.setAttribute("aria-pressed", b.dataset.color === c));
-}
-function abrir(k) {
-  terminar();
-  abierto = k; base = de(k).nota;
-  $("titulo").textContent = nombreDia(k);
-  $("nota").value = base; $("guardado").textContent = ""; $("choque").hidden = true;
-  marcarColor(); $("editor").showModal();
-}
-function enviar(k, cambios) {
-  datos[k] = { ...de(k), ...cambios }; pintar();
-  pendientes++; avisarGuardado();
-  almacen.guardar(k, cambios).then(() => { pendientes--; avisarGuardado(); }, e => {
-    pendientes--; $("guardado").textContent = "No se pudo guardar";
-    mostrarAviso("No se pudo guardar el cambio. Copia tu nota y recarga la página. (" + (e.code || e.message) + ")");
-  });
-}
-function avisarGuardado() {
-  $("guardado").textContent = !pendientes ? "Guardado" : navigator.onLine ? "Guardando…" : "Sin conexión: se enviará al volver";
-}
-function guardarNota() {
-  clearTimeout(espera);
-  if (!abierto || !$("choque").hidden) return;
-  const t = $("nota").value;
-  if (t !== base) { base = t; enviar(abierto, { nota: t }); }
-}
-$("nota").oninput = () => { clearTimeout(espera); espera = setTimeout(guardarNota, 600); };
-function juntar() {
-  const suya = de(abierto).nota, mia = $("nota").value;
-  $("nota").value = [suya, mia].filter(t => t.trim()).join("\n"); base = suya;
-  $("choque").hidden = true; guardarNota();
-}
-$("juntar").onclick = juntar;
-$("usarSuya").onclick = () => { base = $("nota").value = de(abierto).nota; $("choque").hidden = true; };
-function terminar() {   // guarda lo pendiente; nunca se pierde texto al cerrar
-  if (!abierto) return;
-  if (!$("choque").hidden) juntar(); else guardarNota();
-  abierto = null;
-}
-function cerrar() { terminar(); $("editor").close(); }
-$("listo").onclick = cerrar;
-$("editor").onclick = e => { if (e.target === $("editor")) cerrar(); };
-// Tecla Esc. El evento llega tarde: si ya se abrió otro día, no hay que tocarlo.
-$("editor").onclose = () => { if (!$("editor").open) terminar(); };
-addEventListener("pagehide", guardarNota);
-document.addEventListener("visibilitychange", () => { if (document.hidden) guardarNota(); });
-
-/* Llega el estado completo desde el almacén (propio o de la otra persona) */
-function recibir(nuevos) {
-  datos = nuevos; pintar();
-  if (!abierto) return;
-  marcarColor();
-  const llega = de(abierto).nota, mia = $("nota").value;
-  if (llega === base) return;
-  if (mia === base || mia === llega) { base = $("nota").value = llega; $("choque").hidden = true; }
-  else { clearTimeout(espera); $("suya").textContent = llega || "(la borró)"; $("choque").hidden = false; }
-}
-
-/* ---------- Almacenes ---------- */
-function mostrarAviso(t) { $("aviso").textContent = t; $("aviso").hidden = !t; }
-function mostrar(que) {
-  $("entrada").hidden = que !== "entrada";
-  $("calendario").hidden = $("vistas").hidden = que !== "calendario";
-}
-function iniciarLocal() {
-  const K = "agenda-2027";
-  const leer = () => { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch { return {}; } };
-  almacen = { async guardar(k, c) { const t = leer(); t[k] = { ...t[k], ...c }; localStorage.setItem(K, JSON.stringify(t)); } };
-  addEventListener("storage", e => { if (e.key === K) recibir(leer()); });
-  mostrarAviso("Modo de prueba: lo que escribas se queda solo en este dispositivo. Para compartir la agenda, completa config.js como indica el README.");
-  mostrar("calendario"); dibujar(); recibir(leer());
-}
-async function iniciarCompartida(config) {
-  $("estado").textContent = "Conectando…";
-  const V = "https://www.gstatic.com/firebasejs/12.0.0/firebase-";
-  const [A, U, F] = await Promise.all([import(V + "app.js"), import(V + "auth.js"), import(V + "firestore.js")]);
-  const app = A.initializeApp(config), auth = U.getAuth(app);
-  const db = F.initializeFirestore(app, { localCache: F.persistentLocalCache({ tabManager: F.persistentMultipleTabManager() }) });
-  auth.languageCode = "es";
-  almacen = { guardar: (k, c) => F.setDoc(F.doc(db, "dias", k), { ...c, por: auth.currentUser.email, cuando: F.serverTimestamp() }, { merge: true }) };
-  let dejar = null;
-  $("entrar").onclick = async () => {
-    mostrarAviso("");
-    const p = new U.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" });
-    try { await U.signInWithPopup(auth, p); }
-    catch (e) { if (!/popup-closed|cancelled-popup/.test(e.code)) mostrarAviso("No se pudo entrar. (" + e.code + ")"); }
-  };
-  $("salir").onclick = () => U.signOut(auth);
-  U.onAuthStateChanged(auth, u => {
-    if (dejar) { dejar(); dejar = null; }
-    datos = {}; $("quien").textContent = u ? u.email : ""; $("salir").hidden = !u;
-    $("estado").textContent = u ? "Conectando…" : "";
-    if (!u) { mostrar("entrada"); return; }
-    let listo = false;
-    dejar = F.onSnapshot(F.collection(db, "dias"), { includeMetadataChanges: true }, s => {
-      const t = {}; s.forEach(d => { t[d.id] = d.data(); });
-      $("estado").textContent = s.metadata.fromCache ? "Sin conexión" : "Sincronizado";
-      if (!listo) { listo = true; mostrar("calendario"); dibujar(); }
-      recibir(t);
-    }, e => {
-      mostrar(""); $("estado").textContent = "";
-      mostrarAviso(e.code === "permission-denied"
-        ? "Esta cuenta no tiene acceso a la agenda. Cierra sesión y entra con la cuenta autorizada, o revisa los correos en las reglas de Firestore."
-        : "No se pudo abrir la agenda. (" + e.code + ")");
-    });
-  });
-}
-const cfg = window.FIREBASE_CONFIG;
-if (cfg && cfg.apiKey) iniciarCompartida(cfg).catch(e => { $("estado").textContent = ""; mostrarAviso("No se pudo conectar. Revisa tu internet y config.js, y recarga. (" + (e.code || e.message) + ")"); });
-else iniciarLocal();
-</script>
+<script src="app.js"></script>
 </body>
 </html>
