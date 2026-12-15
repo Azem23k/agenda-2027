@@ -163,6 +163,11 @@ header{position:sticky;top:0;z-index:5;background:var(--fondo);display:flex;alig
 .hechos h2{font-size:20px;font-weight:600;letter-spacing:-.02em;margin-bottom:10px}
 .hechos button{display:flex;align-items:center;width:100%;text-align:left;min-height:48px;padding:10px 16px;background:var(--tarjeta);border-radius:20px;margin-bottom:6px;overflow-wrap:anywhere}
 .hechos span:last-child{text-decoration:line-through;color:var(--suave);min-width:0}
+.notas{columns:3 230px;column-gap:14px}
+.nota{display:block;width:100%;break-inside:avoid;margin-bottom:14px;border-radius:26px;padding:18px 20px 20px;min-height:96px;text-align:left;vertical-align:top}
+.nota b{display:block;font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-bottom:6px;overflow-wrap:anywhere}
+.nota span{font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:10;-webkit-box-orient:vertical;overflow:hidden}
+.es-nota #pDetalle{min-height:170px}
 .sin-planes{background:var(--tarjeta);border-radius:30px;padding:44px 28px;display:flex;flex-direction:column;align-items:center;text-align:center}
 .sin-planes .esfera{width:130px;height:130px;margin-bottom:34px;box-shadow:0 10px 50px color-mix(in srgb,var(--b) 48%,transparent)}
 .sin-planes p{max-width:34ch;margin-bottom:20px}
@@ -239,7 +244,11 @@ dialog h3{font-size:16px;font-weight:600;margin:24px 0 10px}
   .plan{min-height:228px;padding:15px;border-radius:24px}
   .plan b{font-size:17px}
   #brindis{bottom:calc(88px + var(--abajo));width:max-content}
-  .tabs{grid-template-columns:repeat(4,1fr);gap:2px}
+  .notas{columns:2;column-gap:10px}
+  .nota{margin-bottom:10px;border-radius:22px;padding:14px 15px 16px}
+  .nota b{font-size:17px}
+  .nota span{font-size:15px}
+  .tabs{grid-template-columns:repeat(5,1fr);gap:0}
   .tabs button{flex-direction:column;justify-content:center;gap:1px;min-height:52px;padding:0;font-size:12px;border-radius:26px}
   .tabs button[aria-current]{background:var(--hundido)}
   #agregar{right:14px;top:auto;box-shadow:0 10px 28px #0000003d;bottom:calc(14px + var(--abajo));width:62px;height:62px;padding:0;justify-content:center;border-radius:50%}

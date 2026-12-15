@@ -22,6 +22,7 @@
   <symbol id="i-mes" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="4"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
   <symbol id="i-anio" viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></symbol>
   <symbol id="i-planes" viewBox="0 0 24 24"><path d="M12 3.500l2 6.500 6.500 2-6.500 2-2 6.500-2-6.500-6.500-2 6.500-2z"/></symbol>
+  <symbol id="i-notas" viewBox="0 0 24 24"><path d="M8 4h8a4 4 0 0 1 4 4v6l-6 6H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4zM20 14h-3a3 3 0 0 0-3 3v3M8.500 9h7M8.500 13h3"/></symbol>
   <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-ant" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
   <symbol id="i-sig" viewBox="0 0 24 24"><path d="m9.500 6 6 6-6 6"/></symbol>
@@ -47,6 +48,7 @@
       <button data-vista="mes"><svg><use href="#i-mes"/></svg>Mes</button>
       <button data-vista="anio"><svg><use href="#i-anio"/></svg>Año</button>
       <button data-vista="planes"><svg><use href="#i-planes"/></svg>Planes</button>
+      <button data-vista="notas"><svg><use href="#i-notas"/></svg>Notas</button>
     </div>
     <button id="proximo" hidden></button>
   </nav>
@@ -83,12 +85,12 @@
   <div class="cabeza"><h2 id="tPlan" tabindex="-1" autofocus>Plan por hacer</h2><button class="redondo" id="pCerrar" aria-label="Cerrar"><svg><use href="#i-cerrar"/></svg></button></div>
   <div class="caja">
     <textarea id="pTitulo" rows="1" maxlength="300" aria-label="Plan" placeholder="¿Qué les gustaría hacer?"></textarea>
-    <textarea id="pDetalle" rows="1" maxlength="1000" aria-label="Detalles" placeholder="Detalles, lugar o enlace (opcional)"></textarea>
+    <textarea id="pDetalle" rows="1" maxlength="10000" aria-label="Detalles" placeholder="Detalles, lugar o enlace (opcional)"></textarea>
   </div>
   <h3>Color</h3>
   <div id="pColores"></div>
-  <h3>¿Ya tiene fecha?</h3>
-  <div class="pasar"><input type="date" id="pFecha" aria-label="Fecha del plan" min="2026-12-01" max="2027-12-31"><button class="suave" id="pPasar" disabled>Pasar al calendario</button></div>
+  <div id="pConFecha"><h3>¿Ya tiene fecha?</h3>
+  <div class="pasar"><input type="date" id="pFecha" aria-label="Fecha del plan" min="2026-12-01" max="2027-12-31"><button class="suave" id="pPasar" disabled>Pasar al calendario</button></div></div>
   <div class="dos"><button class="suave" id="pHecho"></button><button class="suave" id="pBorrar">Borrar plan</button></div>
   <div class="pie"><p id="pGuardado" role="status"></p><button class="principal" id="pListo">Listo</button></div>
 </dialog>

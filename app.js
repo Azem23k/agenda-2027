@@ -27,6 +27,8 @@ const hora12 = h => { if (!h) return ""; const [H, M] = h.split(":"); return `${
    dias/planes: los planes sin fecha, { eventos: { id: {titulo, detalle, color, hecho} | null } }.
    Van en la misma colección para que los protejan las mismas reglas de Firestore. */
 const PLANES = "planes";
+/* dias/notas: apuntes libres, con la misma forma que los planes. */
+const NOTAS = "notas";
 let datos = {}, almacen = null, hoy = calcularHoy();
 let vista = "semana";
 let foco = hoy || TODOS[0];        // día que define la semana y el mes visibles
@@ -146,7 +148,18 @@ function verPlanes() {
   })));
   return caja;
 }
+function verNotas() {
+  const notas = eventosDe(NOTAS).reverse();
+  if (notas.length) return crear("div", "notas", ...notas.map(n => {
+    const b = pintar(crear("button", "nota", n.titulo && crear("b", "", n.titulo), n.detalle && crear("span", "", n.detalle)), [n.color || "amarillo"], "lleno");
+    b.onclick = () => abrirPlan(n, NOTAS); return b;
+  }));
+  const b = crear("button", "principal", "Escribir una nota"); b.onclick = () => abrirPlan(null, NOTAS);
+  return crear("div", "sin-planes", pintar(crear("div"), ["amarillo", "verde", "azul"], "esfera"),
+    crear("p", "", "Aquí van los apuntes que no son de un día: la lista del súper, una dirección, ideas de regalos."), b);
+}
 function titulo() {
+  if (vista === "notas") return "notas";
   if (vista === "planes") return "planes por hacer";
   if (vista === "anio") return "2026 a 2027";
   if (vista === "mes") return mesAnio(partes(foco).m);
@@ -159,7 +172,7 @@ function vecino(paso) {
 }
 function dibujar() {
   const activo = document.activeElement, dia = activo && activo.dataset && activo.dataset.dia;
-  $("vista").replaceChildren({ semana: verSemana, mes: verMes, anio: verAnio, planes: verPlanes }[vista]());
+  $("vista").replaceChildren({ semana: verSemana, mes: verMes, anio: verAnio, planes: verPlanes, notas: verNotas }[vista]());
   $("periodo").textContent = may(titulo());
   document.querySelectorAll("[data-vista]").forEach(b => b.dataset.vista === vista ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
   const seMueve = vista === "semana" || vista === "mes";
@@ -187,6 +200,7 @@ $("irHoy").onclick = () => { foco = hoy; dibujar(); };
 $("vista").addEventListener("click", e => { const b = e.target.closest("[data-dia]"); if (b) abrir(b.dataset.dia); });
 $("agregar").onclick = () => {
   if (vista === "planes") return abrirPlan();
+  if (vista === "notas") return abrirPlan(null, NOTAS);
   const visibles = vista === "semana" ? SEMANAS.find(s => s.includes(foco)) : vista === "mes" ? TODOS.filter(k => partes(k).m === partes(foco).m) : TODOS;
   abrir(visibles.includes(hoy) ? hoy : visibles[0]);
   if (filas.at(-1).base) nuevaFila(); filas.at(-1).txt.focus();
@@ -286,7 +300,7 @@ $("editor").onclick = e => { if (e.target === $("editor")) cerrar(); };
 $("editor").onclose = () => { if (!$("editor").open) terminar(); };
 $("fecha").onchange = () => { const k = $("fecha").value; if (TODOS.includes(k)) { foco = k; abrir(k); dibujar(); } else $("fecha").value = abierto; };
 $("fecha").onclick = () => { try { $("fecha").showPicker(); } catch {} };
-/* ---------- Planes sin fecha ---------- */
+/* ---------- Planes sin fecha y notas: comparten la misma hoja; plan.lista dice cuál es ---------- */
 let plan = null, esperaPlan = 0, quitarBrindis = 0;
 const huellaPlan = p => p ? JSON.stringify([p.titulo, p.detalle, p.color, p.hecho]) : "";
 const valorPlan = () => ({ titulo: $("pTitulo").value.trim(), detalle: $("pDetalle").value.trim(), color: plan.color, hecho: plan.hecho });
@@ -297,16 +311,22 @@ function brindis(t, deshacer) {
   b.onclick = () => { $("brindis").hidden = true; deshacer(); };
   clearTimeout(quitarBrindis); quitarBrindis = setTimeout(() => { $("brindis").hidden = true; }, 8000);
 }
-function ponerPlan(p) {
-  plan = { id: p.id, color: p.color || "naranja", hecho: p.hecho, base: huellaPlan(p) };
+function ponerPlan(p, lista) {
+  plan = { lista, id: p.id, color: p.color || "naranja", hecho: p.hecho, base: huellaPlan(p) };
   $("pTitulo").value = p.titulo; $("pDetalle").value = p.detalle; paletaPlan.marcar(plan.color);
   $("pHecho").textContent = p.hecho ? "Volver a pendientes" : "Ya lo hicimos";
   ajustar($("pTitulo")); ajustar($("pDetalle"));
 }
-function abrirPlan(p) {
+function abrirPlan(p, lista = PLANES) {
+  const esNota = lista === NOTAS;
+  $("tPlan").textContent = esNota ? "Nota" : "Plan por hacer";
+  $("pTitulo").placeholder = esNota ? "Título (opcional)" : "¿Qué les gustaría hacer?"; $("pTitulo").setAttribute("aria-label", esNota ? "Título" : "Plan");
+  $("pDetalle").placeholder = esNota ? "Escribe aquí" : "Detalles, lugar o enlace (opcional)"; $("pDetalle").setAttribute("aria-label", esNota ? "Nota" : "Detalles");
+  $("pConFecha").hidden = $("pHecho").hidden = esNota; $("pBorrar").textContent = esNota ? "Borrar nota" : "Borrar plan";
+  $("plan").classList.toggle("es-nota", esNota);
   $("plan").showModal();
-  ponerPlan(p || { id: nuevoId(), titulo: "", detalle: "", color: COLORES[(eventosDe(PLANES).length * 3 + 7) % 8], hecho: false });
-  if (!p) { plan.base = ""; $("pTitulo").focus(); }
+  ponerPlan(p || { id: nuevoId(), titulo: "", detalle: "", color: COLORES[(eventosDe(lista).length * 3 + (esNota ? 2 : 7)) % 8], hecho: false }, lista);
+  if (!p) { plan.base = ""; $(esNota ? "pDetalle" : "pTitulo").focus(); }
   $("pFecha").value = ""; $("pPasar").disabled = true; $("pGuardado").textContent = "";
 }
 function guardarPlan() {
@@ -314,7 +334,7 @@ function guardarPlan() {
   if (!plan) return;
   const p = valorPlan(), h = p.titulo || p.detalle ? huellaPlan(p) : "";
   if (h === plan.base) return;
-  plan.base = h; enviar(PLANES, { eventos: { [plan.id]: h ? p : null } });
+  plan.base = h; enviar(plan.lista, { eventos: { [plan.id]: h ? p : null } });
 }
 function cerrarPlan() { guardarPlan(); plan = null; $("plan").close(); }
 $("pTitulo").oninput = $("pDetalle").oninput = e => { ajustar(e.target); clearTimeout(esperaPlan); esperaPlan = setTimeout(guardarPlan, 700); };
@@ -323,10 +343,10 @@ $("plan").onclick = e => { if (e.target === $("plan")) cerrarPlan(); };
 $("plan").onclose = () => { if (!$("plan").open) { guardarPlan(); plan = null; } };
 $("pHecho").onclick = () => { plan.hecho = !plan.hecho; cerrarPlan(); };
 $("pBorrar").onclick = () => {
-  const id = plan.id, p = valorPlan(), habia = plan.base; plan = null; clearTimeout(esperaPlan); $("plan").close();
+  const { id, lista, base: habia } = plan, p = valorPlan(); plan = null; clearTimeout(esperaPlan); $("plan").close();
   if (!habia) return;
-  enviar(PLANES, { eventos: { [id]: null } });
-  brindis("Plan borrado", () => enviar(PLANES, { eventos: { [id]: p } }));
+  enviar(lista, { eventos: { [id]: null } });
+  brindis(lista === NOTAS ? "Nota borrada" : "Plan borrado", () => enviar(lista, { eventos: { [id]: p } }));
 };
 $("pFecha").oninput = () => { $("pPasar").disabled = !TODOS.includes($("pFecha").value); };
 $("pPasar").onclick = () => {
@@ -348,11 +368,11 @@ document.addEventListener("visibilitychange", () => {
 function recibir(nuevos) {
   datos = nuevos; dibujar();
   if (plan) {
-    const p = eventosDe(PLANES).find(x => x.id === plan.id), h = huellaPlan(p), mio = huellaPlan(valorPlan());
+    const p = eventosDe(plan.lista).find(x => x.id === plan.id), h = huellaPlan(p), mio = huellaPlan(valorPlan());
     if (h !== plan.base) {
       if (mio === h) plan.base = h;
       else if (mio !== plan.base) { plan.id = nuevoId(); plan.base = ""; }   // los dos lo cambiaron: quedan ambos
-      else if (p) ponerPlan(p);
+      else if (p) ponerPlan(p, plan.lista);
       else { plan = null; $("plan").close(); }
     }
   }
