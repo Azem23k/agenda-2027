@@ -21,6 +21,7 @@
   <symbol id="i-semana" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="4" rx="1.5"/><rect x="3.5" y="10" width="17" height="4" rx="1.5"/><rect x="3.5" y="15.5" width="17" height="4" rx="1.5"/></symbol>
   <symbol id="i-mes" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="4"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
   <symbol id="i-anio" viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></symbol>
+  <symbol id="i-planes" viewBox="0 0 24 24"><path d="M12 3.500l2 6.500 6.500 2-6.500 2-2 6.500-2-6.500-6.500-2 6.500-2z"/></symbol>
   <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-ant" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
   <symbol id="i-sig" viewBox="0 0 24 24"><path d="m9.500 6 6 6-6 6"/></symbol>
@@ -45,6 +46,7 @@
       <button data-vista="semana"><svg><use href="#i-semana"/></svg>Semana</button>
       <button data-vista="mes"><svg><use href="#i-mes"/></svg>Mes</button>
       <button data-vista="anio"><svg><use href="#i-anio"/></svg>Año</button>
+      <button data-vista="planes"><svg><use href="#i-planes"/></svg>Planes</button>
     </div>
     <button id="proximo" hidden></button>
   </nav>
@@ -69,21 +71,40 @@
     <div><h2 id="titulo" tabindex="-1" autofocus></h2><label class="fecha">Cambiar día <input type="date" id="fecha" min="2026-12-01" max="2027-12-31"></label></div>
     <button class="redondo" id="cerrar" aria-label="Cerrar"><svg><use href="#i-cerrar"/></svg></button>
   </div>
-  <div class="colores" id="colores" role="group" aria-label="Color del día"></div>
-  <h3>Recordatorios y anotaciones</h3>
+  <p id="festivo" hidden></p>
   <ul id="filas"></ul>
-  <button class="suave ancho" id="otra"><svg><use href="#i-mas"/></svg>Agregar otro</button>
+  <button class="suave ancho" id="otra"><svg><use href="#i-mas"/></svg>Agregar otra nota</button>
+  <h3 id="tDia">Color de todo el día</h3>
+  <div id="colores"></div>
   <div class="pie"><p id="guardado" role="status"></p><button class="suave" id="deshacer" hidden>Deshacer</button><button class="principal" id="listo">Listo</button></div>
 </dialog>
+
+<dialog id="plan" aria-labelledby="tPlan">
+  <div class="cabeza"><h2 id="tPlan" tabindex="-1" autofocus>Plan por hacer</h2><button class="redondo" id="pCerrar" aria-label="Cerrar"><svg><use href="#i-cerrar"/></svg></button></div>
+  <div class="caja">
+    <textarea id="pTitulo" rows="1" maxlength="300" aria-label="Plan" placeholder="¿Qué les gustaría hacer?"></textarea>
+    <textarea id="pDetalle" rows="1" maxlength="1000" aria-label="Detalles" placeholder="Detalles, lugar o enlace (opcional)"></textarea>
+  </div>
+  <h3>Color</h3>
+  <div id="pColores"></div>
+  <h3>¿Ya tiene fecha?</h3>
+  <div class="pasar"><input type="date" id="pFecha" aria-label="Fecha del plan" min="2026-12-01" max="2027-12-31"><button class="suave" id="pPasar" disabled>Pasar al calendario</button></div>
+  <div class="dos"><button class="suave" id="pHecho"></button><button class="suave" id="pBorrar">Borrar plan</button></div>
+  <div class="pie"><p id="pGuardado" role="status"></p><button class="principal" id="pListo">Listo</button></div>
+</dialog>
+
+<div id="brindis" role="status" hidden><span></span><button>Deshacer</button></div>
 
 <dialog id="cuenta" aria-labelledby="tCuenta">
   <div class="cabeza"><h2 id="tCuenta" tabindex="-1" autofocus>Tu agenda</h2><button class="redondo" id="cerrarCuenta" aria-label="Cerrar"><svg><use href="#i-cerrar"/></svg></button></div>
   <p id="quien"></p>
+  <label class="interruptor">Mostrar festividades <input type="checkbox" id="verFechas"></label>
   <div id="instalacion"><h3>Instalar en este dispositivo</h3><p id="comoInstalar"></p><button class="principal" id="instalar" hidden>Instalar app</button></div>
   <button class="suave ancho" id="salir" hidden>Cerrar sesión</button>
 </dialog>
 
 <script src="config.js"></script>
+<script src="fechas.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

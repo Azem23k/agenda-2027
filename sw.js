@@ -1,6 +1,6 @@
 // Permite abrir la app sin internet. Los archivos propios se piden primero a la red.
-const CAJA = "agenda-v3";
-const PROPIOS = ["./", "estilo.css", "app.js", "config.js", "manifest.webmanifest", "icono-180.png", "icono-192.png", "icono-512.png"];
+const CAJA = "agenda-v5";
+const PROPIOS = ["./", "estilo.css", "app.js", "fechas.js", "config.js", "manifest.webmanifest", "icono-180.png", "icono-192.png", "icono-512.png"];
 const FIJOS = /^https:\/\/(www\.gstatic\.com\/firebasejs|fonts\.gstatic\.com|fonts\.googleapis\.com)\//;
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CAJA).then(c => c.addAll(PROPIOS))); });
 self.addEventListener("activate", e => e.waitUntil(caches.keys()

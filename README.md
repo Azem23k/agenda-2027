@@ -1,6 +1,6 @@
 # Agenda 2027
 
-App de agenda compartida entre dos personas, de diciembre de 2026 a diciembre de 2027: vistas de semana, mes y año, un color por día y todos los recordatorios o anotaciones que quieran, con hora y persona opcionales.
+App de agenda compartida entre dos personas, de diciembre de 2026 a diciembre de 2027: vistas de semana, mes y año, todas las notas que quieran por día (cada una con su color, hora y persona) y un apartado de planes sin fecha. Las festividades están en `fechas.js`.
 Se instala desde el navegador (botón de cuenta, arriba a la derecha) y abre sin internet.
 Para probarla sin tocar los datos reales, agrega `?prueba` a la dirección.
 GitHub aloja la página; Firebase (plan gratuito) guarda los datos y los sincroniza.
