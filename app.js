@@ -159,6 +159,7 @@ function verNotas() {
     crear("p", "", "Aquí van los apuntes que no son de un día: la lista del súper, una dirección, ideas de regalos."), b);
 }
 function titulo() {
+  if (vista === "finanzas") return "finanzas";
   if (vista === "notas") return "notas";
   if (vista === "planes") return "planes por hacer";
   if (vista === "anio") return "2026 a 2027";
@@ -172,7 +173,7 @@ function vecino(paso) {
 }
 function dibujar() {
   const activo = document.activeElement, dia = activo && activo.dataset && activo.dataset.dia;
-  $("vista").replaceChildren({ semana: verSemana, mes: verMes, anio: verAnio, planes: verPlanes, notas: verNotas }[vista]());
+  $("vista").replaceChildren({ semana: verSemana, mes: verMes, anio: verAnio, planes: verPlanes, notas: verNotas, finanzas: verFinanzas }[vista]());
   $("periodo").textContent = may(titulo());
   document.querySelectorAll("[data-vista]").forEach(b => b.dataset.vista === vista ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
   const seMueve = vista === "semana" || vista === "mes";
@@ -201,6 +202,7 @@ $("vista").addEventListener("click", e => { const b = e.target.closest("[data-di
 $("agregar").onclick = () => {
   if (vista === "planes") return abrirPlan();
   if (vista === "notas") return abrirPlan(null, NOTAS);
+  if (vista === "finanzas") return abrirFin("gasto");
   const visibles = vista === "semana" ? SEMANAS.find(s => s.includes(foco)) : vista === "mes" ? TODOS.filter(k => partes(k).m === partes(foco).m) : TODOS;
   abrir(visibles.includes(hoy) ? hoy : visibles[0]);
   if (filas.at(-1).base) nuevaFila(); filas.at(-1).txt.focus();
@@ -407,6 +409,8 @@ $("abrirCuenta").onclick = () => $("cuenta").showModal();
 $("cerrarCuenta").onclick = () => $("cuenta").close();
 $("cuenta").onclick = e => { if (e.target === $("cuenta")) $("cuenta").close(); };
 
+prepararFinanzas();
+
 /* ---------- Almacenes ---------- */
 function mostrarAviso(t) { $("aviso").textContent = t; $("aviso").hidden = !t; }
 function mostrar(que) { $("entrada").hidden = que !== "entrada"; $("app").hidden = que !== "app"; }
@@ -438,6 +442,7 @@ async function iniciarCompartida(config) {
     if (dejar) { dejar(); dejar = null; }
     if ($("editor").open) cerrar();
     if (plan) cerrarPlan();
+    if ($("fin").open) $("fin").close();
     datos = {}; $("quien").textContent = u ? u.email : ""; $("salir").hidden = !u; $("salirAviso").hidden = true; mostrarAviso("");
     if (!u) { mostrar("entrada"); return; }
     dejar = F.onSnapshot(F.collection(db, "dias"), { includeMetadataChanges: true }, s => {
